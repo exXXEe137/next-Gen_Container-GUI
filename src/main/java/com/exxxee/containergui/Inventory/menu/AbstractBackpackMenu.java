@@ -1,5 +1,6 @@
 package com.exxxee.containergui.Inventory.menu;
 
+import com.exxxee.containergui.api.IBackpackHost;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -13,6 +14,7 @@ public abstract class AbstractBackpackMenu extends AbstractContainerMenu {
     protected AbstractBackpackMenu(int windowId, Player player) {
         super(null, windowId);
         this.player = player;
+        ((IBackpackHost) player).bindHostCursor(this);
     }
 
     @Override
@@ -22,16 +24,7 @@ public abstract class AbstractBackpackMenu extends AbstractContainerMenu {
 
     @Override
     public void removed(Player player) {
-    }
-
-    @Override
-    public ItemStack getCarried() {
-        return this.player.containerMenu.getCarried();
-    }
-
-    @Override
-    public void setCarried(ItemStack itemStack) {
-        this.player.containerMenu.setCarried(itemStack);
+        ((IBackpackHost) this.player).clearHostCursor(this);
     }
 
     protected final ItemStack quickMoveToHost(Player player, int slotIndex) {

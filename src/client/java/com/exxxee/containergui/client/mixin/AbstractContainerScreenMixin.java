@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -158,6 +159,20 @@ public abstract class AbstractContainerScreenMixin implements IBackpackHost, Bac
             this.backpackMenus.remove(windowId);
         } else {
             this.backpackMenus.put(windowId, backpackMenu);
+        }
+    }
+
+    @Override public void bindHostCursor(AbstractContainerMenu menu) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null) {
+            ((IBackpackHost) player).bindHostCursor(menu);
+        }
+    }
+
+    @Override public void clearHostCursor(AbstractContainerMenu menu) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null) {
+            ((IBackpackHost) player).clearHostCursor(menu);
         }
     }
 

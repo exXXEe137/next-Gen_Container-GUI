@@ -61,10 +61,31 @@ public abstract class PlayerMixin implements IBackpackHost, WindowIdIssuer {
     }
 
     @Unique public void setBackpackMenu(int windowId, AbstractBackpackMenu menu) {
+        AbstractBackpackMenu previous = this.backpackMenus.get(windowId);
         if (menu == null) {
             this.backpackMenus.remove(windowId);
         } else {
             this.backpackMenus.put(windowId, menu);
+        }
+        if (previous != null && previous != menu) {
+            this.clearHostCursor(previous);
+        }
+        if (menu != null) {
+            this.bindHostCursor(menu);
+        }
+    }
+
+    @Override
+    public void bindHostCursor(AbstractContainerMenu menu) {
+        if (menu != null) {
+            ((HostCursor) menu).bindHostPlayer((Player) (Object) this);
+        }
+    }
+
+    @Override
+    public void clearHostCursor(AbstractContainerMenu menu) {
+        if (menu != null) {
+            ((HostCursor) menu).bindHostPlayer(null);
         }
     }
 
