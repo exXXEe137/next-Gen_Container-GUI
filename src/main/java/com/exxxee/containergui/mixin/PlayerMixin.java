@@ -1,5 +1,6 @@
 package com.exxxee.containergui.mixin;
 
+import com.exxxee.containergui.api.HostCursor;
 import com.exxxee.containergui.Inventory.menu.AbstractBackpackMenu;
 import com.exxxee.containergui.api.IBackpackHost;
 import com.exxxee.containergui.api.WindowIdIssuer;

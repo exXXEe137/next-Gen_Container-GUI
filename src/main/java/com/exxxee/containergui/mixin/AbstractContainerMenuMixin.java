@@ -1,5 +1,6 @@
 package com.exxxee.containergui.mixin;
 
+import com.exxxee.containergui.api.HostCursor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;

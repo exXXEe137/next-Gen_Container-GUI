@@ -30,13 +30,14 @@ public final class WindowSync {
         send(player, menu);
     }
 
-    public static void sync(ServerPlayer player, WindowMenuType<?> menuType) {
-        if (menuType == null) return;
+    public static int sync(ServerPlayer player, WindowMenuType<?> menuType) {
+        if (menuType == null) return -1;
         int windowId = ((WindowIdIssuer) player).nextWindowId();
         IBackpackHost host = (IBackpackHost) player;
         Container container = menuType.createContainer(player);
         host.setBackpackContainer(windowId, container);
         sync(player, menuType.create(windowId, player, container));
+        return windowId;
     }
 
     public static void sync(ServerPlayer player, AbstractBackpackMenu menu) {
